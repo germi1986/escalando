@@ -122,7 +122,7 @@ export default function PrivacyPage() {
       subtitle="Cómo Escalando Labs recopila, usa, protege y administra datos en su plataforma."
     >
       <p className="rounded-2xl border border-[var(--border-soft)] bg-[var(--surface-soft)] p-4 font-semibold text-[var(--text-strong)]">
-        Última actualización: 19 de junio de 2026
+        Última actualización: 25 de diciembre de 2026
       </p>
 
       <p>
@@ -256,6 +256,12 @@ export default function PrivacyPage() {
           Clarity y Meta Pixel para medir visitas, interacciones con llamados a la acción, navegación
           y rendimiento de campañas. Estas herramientas pueden usar tecnologías de medición propias
           para asociar eventos de navegación con una sesión o dispositivo.
+        </p>
+        <p>
+          Con ese mismo consentimiento, nuestro servidor también envía a Meta algunos eventos del
+          sitio, como un clic para escribirnos por WhatsApp o la vista de los planes. Cada envío
+          incluye la dirección IP, los datos del navegador, los identificadores de las cookies de
+          Meta si existen, la página visitada y el botón usado.
         </p>
         <p>
           No activamos estas herramientas hasta que la persona visitante acepta la medición desde el
