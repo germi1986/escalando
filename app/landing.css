@@ -137,6 +137,12 @@
   border-bottom: 1px solid var(--border-soft);
 }
 
+.demo-tabs span {
+  align-self: center;
+  margin-right: 0.75rem;
+  color: var(--text-secondary);
+}
+
 .demo-tabs button {
   min-height: 2.75rem;
   padding: 0.4rem 0.9rem;
@@ -624,14 +630,15 @@
 
 @media (max-width: 520px) {
   .demo-tabs {
-    justify-content: space-between;
-    gap: 0;
+    flex-wrap: wrap;
   }
 
   .demo-tabs button {
-    padding-inline: 0.25rem;
-    font-size: 0.95rem;
-    line-height: 1.2;
+    flex: 1;
+  }
+
+  .demo-tabs span {
+    width: 100%;
   }
 
   .demo-stage {

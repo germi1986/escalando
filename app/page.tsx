@@ -11,27 +11,27 @@ const joinUrl = whatsappUrl("Hola, quiero sumar mi negocio a Escalando Labs.");
 const comparison = [
   {
     question: "¿El cliente escribe como siempre?",
-    menu: "No, completa un formulario",
+    catalog: "No, completa un formulario",
     bot: "Sí",
     escalando: "Sí",
   },
   {
     question: "¿De dónde sale la respuesta?",
-    menu: "De tu carta",
+    catalog: "De tu catálogo",
     bot: "La redacta la IA y puede errar un precio",
-    escalando: "De la carta y los precios que cargaste",
+    escalando: "De los productos y precios que cargaste",
   },
   {
     question: "¿Y si no sabe?",
-    menu: "No responde preguntas",
+    catalog: "No responde preguntas",
     bot: "Puede improvisar",
     escalando: "Le pasa la charla a una persona",
   },
 ];
 
 const steps = [
-  { title: "Cargás tu carta", text: "Productos, precios, horarios y zonas de envío." },
-  { title: "La probamos juntos", text: "Ves cómo responde antes de que le escriba un cliente." },
+  { title: "Cargás tu catálogo", text: "Productos, precios, horarios y zonas de envío." },
+  { title: "Lo probamos juntos", text: "Ves cómo responde antes de que le escriba un cliente." },
   { title: "Conectamos tu WhatsApp", text: "Con la plataforma oficial de Meta." },
 ];
 
@@ -39,7 +39,7 @@ const questions = [
   {
     question: "¿Ya lo puedo usar?",
     answer:
-      "Estamos en etapa de lanzamiento. Hoy podés cargar tu negocio, tu carta, tus clientes y tu equipo. WhatsApp y las respuestas automáticas todavía no están habilitados: los vamos a activar negocio por negocio y te avisamos cuando sea tu turno.",
+      "Estamos en etapa de lanzamiento. Hoy podés cargar tu negocio, tu catálogo, tus clientes y tu equipo. WhatsApp y las respuestas automáticas todavía no están habilitados: los vamos a activar negocio por negocio y te avisamos cuando sea tu turno.",
   },
   {
     question: "¿Pago algo más?",
@@ -52,8 +52,8 @@ const questions = [
       "Puede elegir mal una respuesta, pero no inventa productos ni precios. Cada pedido lo ves en el panel antes de prepararlo, y podés tomar la charla en cualquier momento.",
   },
   {
-    question: "¿Sirve si no tengo un local de comida?",
-    answer: "Sí, si vendés productos por WhatsApp. Empezamos por gastronomía, pero escribinos y vemos tu caso.",
+    question: "¿Sirve para mi rubro?",
+    answer: "Si vendés productos por WhatsApp, sí: ropa, comida, ferretería, librería o lo que tengas en tu catálogo. Si trabajás con turnos o presupuestos a medida, escribinos y te decimos si hoy encaja.",
   },
 ];
 
@@ -82,8 +82,8 @@ export default function HomePage() {
       <main id="contenido">
         <section className="hero wrap">
           <div className="hero-copy">
-            <h1>Tu WhatsApp toma pedidos. Vos cocinás.</h1>
-            <p>Un asistente que contesta con tu carta y tus precios. Si no sabe algo, te pasa la charla.</p>
+            <h1>Tu WhatsApp toma pedidos. Vos seguí con lo tuyo.</h1>
+            <p>Un asistente que contesta con tus productos y tus precios. Si no sabe algo, te pasa la charla.</p>
             <a className="button" href={joinUrl} target="_blank" rel="noopener noreferrer" data-analytics-location="hero">
               Quiero ser de los primeros
             </a>
@@ -98,7 +98,7 @@ export default function HomePage() {
             <thead>
               <tr>
                 <td />
-                <th scope="col">Menú digital</th>
+                <th scope="col">Catálogo digital</th>
                 <th scope="col">Bot con IA común</th>
                 <th scope="col">Escalando Labs</th>
               </tr>
@@ -107,7 +107,7 @@ export default function HomePage() {
               {comparison.map((row) => (
                 <tr key={row.question}>
                   <th scope="row">{row.question}</th>
-                  <td data-label="Menú digital">{row.menu}</td>
+                  <td data-label="Catálogo digital">{row.catalog}</td>
                   <td data-label="Bot con IA común">{row.bot}</td>
                   <td data-label="Escalando Labs">{row.escalando}</td>
                 </tr>

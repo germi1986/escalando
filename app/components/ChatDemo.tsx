@@ -19,55 +19,55 @@ type Scenario = {
 
 const scenarios: Scenario[] = [
   {
-    tab: "Toma el pedido",
+    tab: "Ropa",
     messages: [
-      { from: "cliente", text: "Hola! Mandame 6 de carne y 6 de jamón y queso" },
-      { from: "asistente", text: "6 de carne y 6 de jamón y queso: $21.600. ¿Confirmás el pedido?" },
-      { from: "cliente", text: "Sí, dale. Paso a buscarlas" },
-      { from: "asistente", text: "¡Listo! Pedido confirmado para retirar." },
+      { from: "cliente", text: "Hola! Quiero 2 remeras negras talle M, con envío a Lanús" },
+      { from: "asistente", text: "2 remeras negras M: $36.000. Envío a Lanús: $2.500. Total: $38.500. ¿Confirmás el pedido?" },
+      { from: "cliente", text: "Sí, confirmo" },
+      { from: "asistente", text: "¡Listo! Pedido confirmado." },
     ],
     ticket: {
       title: "Pedido de Sofía",
       status: "Confirmado",
       tone: "ok",
       lines: [
-        ["6 Carne", "$10.800"],
-        ["6 Jamón y queso", "$10.800"],
+        ["2 Remera negra M", "$36.000"],
+        ["Envío a Lanús", "$2.500"],
       ],
-      total: "$21.600",
-      note: "Retira por el local. Revisalo y a la cocina.",
+      total: "$38.500",
+      note: "Te queda armado. Lo revisás y lo preparás.",
     },
   },
   {
-    tab: "Responde con tus datos",
+    tab: "Ferretería",
     messages: [
-      { from: "cliente", text: "Hacen envíos a Adrogué?" },
-      { from: "asistente", text: "Sí, el envío a Adrogué cuesta $2.500." },
-      { from: "cliente", text: "Y hasta qué hora?" },
-      { from: "asistente", text: "Hoy estamos hasta las 23." },
+      { from: "cliente", text: "Cuánto sale el látex blanco de 10 litros?" },
+      { from: "asistente", text: "El látex blanco de 10 litros sale $42.000." },
+      { from: "cliente", text: "Y hasta qué hora abren?" },
+      { from: "asistente", text: "Hoy estamos hasta las 18." },
     ],
     ticket: {
       title: "Consulta de Martín",
       status: "Respondida",
       tone: "info",
       lines: [
-        ["Envío a Adrogué", "$2.500"],
-        ["Cierre", "23:00"],
+        ["Látex blanco 10 L", "$42.000"],
+        ["Cierre", "18:00"],
       ],
       note: "Los dos datos salieron de lo que cargaste.",
     },
   },
   {
-    tab: "No sabe y te avisa",
+    tab: "Comida",
     messages: [
       { from: "cliente", text: "Tienen algo para celíacos?" },
-      { from: "asistente", text: "No tengo ese dato. Te paso con una persona del local." },
+      { from: "asistente", text: "No tengo ese dato. Te paso con una persona del equipo." },
     ],
     ticket: {
       title: "Charla con Lucía",
       status: "Te espera",
       tone: "aviso",
-      note: "No estaba en tu carta, así que no inventó una respuesta. Seguís vos.",
+      note: "No estaba entre tus datos, así que no inventó una respuesta. Seguís vos.",
     },
   },
 ];
@@ -98,7 +98,8 @@ export default function ChatDemo() {
 
   return (
     <div className="demo" id="demo">
-      <div className="demo-tabs" role="group" aria-label="Elegí un ejemplo">
+      <div className="demo-tabs" role="group" aria-labelledby="demo-label">
+        <span id="demo-label">Probá con un rubro</span>
         {scenarios.map((item, index) => (
           <button key={item.tab} type="button" aria-pressed={index === active} onClick={() => play(index)}>
             {item.tab}
@@ -138,7 +139,7 @@ export default function ChatDemo() {
           <p className="ticket-note">{ticket.note}</p>
         </div>
       </div>
-      <p className="demo-caption">Ejemplo con un local y precios inventados.</p>
+      <p className="demo-caption">Ejemplos con negocios y precios inventados.</p>
     </div>
   );
 }

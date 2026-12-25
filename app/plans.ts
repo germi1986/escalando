@@ -11,13 +11,13 @@ export const plans: Plan[] = [
   {
     name: "Inicial",
     price: 50,
-    audience: "Para el local que arranca.",
+    audience: "Para el negocio que arranca.",
     features: ["1.000 mensajes de clientes con IA", "3 usuarios", "Panel, catálogo y clientes"],
   },
   {
     name: "Crecimiento",
     price: 99,
-    audience: "Para el local con equipo y más pedidos.",
+    audience: "Para el negocio con equipo y más pedidos.",
     features: [
       "3.000 mensajes de clientes con IA",
       "8 usuarios",

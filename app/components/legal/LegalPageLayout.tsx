@@ -106,7 +106,7 @@ export default function LegalPageLayout({
             </span>
             <div>
               <strong>Escalando Labs</strong>
-              <p>Pedidos por WhatsApp con tu carta.</p>
+              <p>Pedidos por WhatsApp con tu catálogo.</p>
             </div>
           </div>
 

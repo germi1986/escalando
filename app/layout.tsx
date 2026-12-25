@@ -11,9 +11,9 @@ const archivo = Archivo({
 });
 
 const siteUrl = "https://escalandolabs.com";
-const title = "Escalando Labs | Pedidos por WhatsApp con tu carta";
+const title = "Escalando Labs | Pedidos por WhatsApp con tu catálogo";
 const description =
-  "Un asistente que contesta tu WhatsApp con tu carta y tus precios, toma pedidos y te pasa la charla si no sabe. Para gastronomía y otros negocios.";
+  "Un asistente que contesta tu WhatsApp con tus productos y tus precios, toma pedidos y te pasa la charla si no sabe. Para negocios de cualquier rubro.";
 const socialPreview = "/social-preview.png";
 
 const structuredData = {
