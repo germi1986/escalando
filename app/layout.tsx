@@ -1,9 +1,20 @@
 import type { Metadata } from "next";
+import { Archivo } from "next/font/google";
 import "./globals.css";
 import MarketingAnalytics from "./components/MarketingAnalytics";
 
+const archivo = Archivo({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  variable: "--font-archivo",
+  display: "swap",
+});
+
 const siteUrl = "https://escalandolabs.com";
-const socialPreview = "/escalando-social-preview.png";
+const title = "Escalando Labs | Pedidos por WhatsApp con tu carta";
+const description =
+  "Un asistente que contesta tu WhatsApp con tu carta y tus precios, toma pedidos y te pasa la charla si no sabe. Para gastronomía y otros negocios.";
+const socialPreview = "/social-preview.png";
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -28,8 +39,7 @@ const structuredData = {
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web",
       url: siteUrl,
-      description:
-        "Sistema comercial medible para WhatsApp con IA, control humano, seguimiento y trazabilidad operativa.",
+      description,
     },
   ],
 };
@@ -37,28 +47,16 @@ const structuredData = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Escalando Labs | Sistema comercial medible para WhatsApp",
+    default: title,
     template: "%s | Escalando Labs",
   },
-  description:
-    "Convertí WhatsApp en una operación comercial medible con IA y control humano. Escalando Labs ordena conversaciones, seguimiento y trazabilidad comercial.",
-  keywords: [
-    "IA para WhatsApp",
-    "sistema comercial para WhatsApp",
-    "seguimiento comercial por WhatsApp",
-    "CRM WhatsApp",
-    "operación comercial medible",
-    "campañas WhatsApp responsables",
-    "recuperación de clientes por WhatsApp",
-    "control humano con IA",
-  ],
+  description,
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Escalando Labs | Sistema comercial medible para WhatsApp",
-    description:
-      "Convertí WhatsApp en una operación comercial medible con IA, control humano, seguimiento y trazabilidad.",
+    title,
+    description,
     url: "/",
     siteName: "Escalando Labs",
     locale: "es_AR",
@@ -68,15 +66,14 @@ export const metadata: Metadata = {
         url: socialPreview,
         width: 1200,
         height: 630,
-        alt: "Escalando Labs: sistema comercial medible para WhatsApp",
+        alt: title,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Escalando Labs | Sistema comercial medible para WhatsApp",
-    description:
-      "Atendé, ordená, recuperá y medí tus conversaciones comerciales de WhatsApp con IA y control humano.",
+    title,
+    description,
     images: [socialPreview],
   },
   robots: {
@@ -105,7 +102,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es-AR" suppressHydrationWarning className="h-full scroll-smooth antialiased">
+    <html lang="es-AR" className={`${archivo.variable} h-full antialiased`}>
       <head>
         <script
           type="application/ld+json"

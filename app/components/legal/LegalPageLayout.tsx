@@ -1,21 +1,8 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { IBM_Plex_Mono, Manrope } from "next/font/google";
+import PrivacyPreferencesButton from "../PrivacyPreferencesButton";
 import styles from "./LegalPageLayout.module.css";
-
-const manrope = Manrope({
-  subsets: ["latin"],
-  variable: "--font-legal-sans",
-  display: "swap",
-});
-
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-legal-mono",
-  display: "swap",
-});
 
 type LegalNavItem = {
   href: string;
@@ -43,7 +30,7 @@ export default function LegalPageLayout({
   children,
 }: LegalPageLayoutProps) {
   return (
-    <div className={`${styles.root} ${manrope.variable} ${plexMono.variable}`}>
+    <div className={styles.root}>
       <a className={styles.skipLink} href="#contenido-legal">
         Ir al contenido principal
       </a>
@@ -119,7 +106,7 @@ export default function LegalPageLayout({
             </span>
             <div>
               <strong>Escalando Labs</strong>
-              <p>Sistema comercial conversacional con IA y control humano.</p>
+              <p>Pedidos por WhatsApp con tu carta.</p>
             </div>
           </div>
 
@@ -129,6 +116,7 @@ export default function LegalPageLayout({
                 {item.label}
               </Link>
             ))}
+            <PrivacyPreferencesButton />
           </nav>
 
           <p className={styles.copyright}>© {new Date().getFullYear()} Escalando Labs.</p>

@@ -2,6 +2,7 @@
 
 import Script from "next/script";
 import { useEffect, useState } from "react";
+import { openPrivacyPreferencesEvent } from "./PrivacyPreferencesButton";
 import { createMetaEventId, getMetaBrowserIdentifiers } from "@/lib/analytics/browser-identifiers";
 import type { MetaCapiEventName, MetaCustomData } from "@/lib/analytics/capi-types";
 
@@ -30,7 +31,6 @@ function readConsent(): Consent {
 
 function marketingEventName(anchor: HTMLAnchorElement) {
   if (anchor.href.includes("wa.me")) return "whatsapp_click";
-  if (anchor.pathname === "/demo") return "demo_view";
   return null;
 }
 
@@ -50,7 +50,7 @@ function metaCapiEventForAnchor(anchor: HTMLAnchorElement): MetaCapiEventName | 
   if (!anchor.href.includes("wa.me")) return undefined;
 
   const location = anchor.dataset.analyticsLocation || "";
-  if (location === "final_cta" || location === "demo_final_cta" || location.startsWith("plan_")) {
+  if (location === "final_cta" || location.startsWith("plan_")) {
     return "Lead";
   }
 
@@ -91,6 +91,12 @@ export default function MarketingAnalytics() {
   }, []);
 
   useEffect(() => {
+    const openPreferences = () => setPreferencesOpen(true);
+    window.addEventListener(openPrivacyPreferencesEvent, openPreferences);
+    return () => window.removeEventListener(openPrivacyPreferencesEvent, openPreferences);
+  }, []);
+
+  useEffect(() => {
     if (consent !== "accepted") return;
 
     window.__escalandoMarketingConsent = true;
@@ -110,9 +116,6 @@ export default function MarketingAnalytics() {
 
       window.dataLayer?.push({ event: eventName, ...parameters });
       window.gtag?.("event", eventName, parameters);
-      if (eventName !== "whatsapp_click") {
-        window.fbq?.("trackCustom", eventName, parameters);
-      }
 
       const capiEventName = metaCapiEventForAnchor(target);
       if (capiEventName) sendMetaCapiEvent(capiEventName, parameters);
@@ -229,43 +232,27 @@ export default function MarketingAnalytics() {
       {showBanner ? (
         <aside
           aria-label="Preferencias de privacidad"
-          className="fixed inset-x-4 bottom-4 z-[100] mx-auto max-w-2xl rounded-3xl border border-[var(--border-strong)] bg-[var(--panel)] p-5 shadow-[var(--shadow-strong)] backdrop-blur-2xl sm:bottom-6 sm:p-6"
+          className="fixed inset-x-3 bottom-3 z-[100] mx-auto flex max-w-3xl flex-wrap items-center justify-end gap-x-6 gap-y-3 rounded-xl border border-[var(--border-strong)] bg-[var(--panel)] p-4 shadow-[var(--shadow-strong)]"
         >
-          <p className="text-base font-bold text-[var(--text-strong)]">Medición para mejorar la experiencia</p>
-          <p className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">
-            Con tu permiso usamos Google Analytics, Microsoft Clarity y Meta Pixel para medir visitas,
-            entender el uso del sitio y mejorar campañas. Podés cambiar esta decisión cuando quieras.
+          <p className="min-w-60 flex-1 text-[0.95rem] leading-snug text-[var(--text-primary)]">
+            ¿Nos dejás medir tu visita con Google, Microsoft y Meta?{" "}
+            <a href="/privacidad" className="text-[var(--text-strong)] underline underline-offset-4">
+              Ver privacidad
+            </a>
           </p>
-          <a href="/privacidad" className="mt-3 inline-flex text-sm font-semibold text-[var(--brand-cyan)] underline underline-offset-4">
-            Ver política de privacidad
-          </a>
-          <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:justify-end">
-            <button
-              type="button"
-              onClick={() => saveConsent("rejected")}
-              className="rounded-2xl border border-[var(--border-soft)] px-5 py-3 text-sm font-bold text-[var(--text-strong)] transition hover:border-[var(--border-strong)]"
-            >
-              Rechazar
-            </button>
-            <button
-              type="button"
-              onClick={() => saveConsent("accepted")}
-              className="rounded-2xl bg-[var(--text-strong)] px-5 py-3 text-sm font-bold text-[var(--background)] transition hover:-translate-y-0.5"
-            >
-              Aceptar medición
-            </button>
+          <div className="flex gap-2">
+            {(["rejected", "accepted"] as const).map((value) => (
+              <button
+                key={value}
+                type="button"
+                onClick={() => saveConsent(value)}
+                className="min-h-11 cursor-pointer rounded-lg border border-[var(--border-strong)] px-5 font-bold text-[var(--text-strong)] hover:border-white"
+              >
+                {value === "accepted" ? "Aceptar" : "Rechazar"}
+              </button>
+            ))}
           </div>
         </aside>
-      ) : null}
-
-      {consent !== null && !preferencesOpen ? (
-        <button
-          type="button"
-          onClick={() => setPreferencesOpen(true)}
-          className="fixed bottom-4 left-4 z-[90] rounded-full border border-[var(--border-soft)] bg-[var(--panel)] px-4 py-2 text-xs font-bold text-[var(--text-secondary)] shadow-[var(--shadow-soft)] backdrop-blur-xl transition hover:border-[var(--border-strong)] hover:text-[var(--text-strong)]"
-        >
-          Privacidad y cookies
-        </button>
       ) : null}
     </>
   );
