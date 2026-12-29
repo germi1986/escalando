@@ -12,7 +12,7 @@ const structuredData = {
       "@type": "Organization",
       name: "Escalando Labs",
       url: siteUrl,
-      logo: `${siteUrl}/brand-icon.png`,
+      logo: `${siteUrl}/escalando-mark.webp`,
       email: "contacto@escalandolabs.com",
       areaServed: "AR",
     },

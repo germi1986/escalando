@@ -28,6 +28,17 @@ function readConsent(): Consent {
   return value === "accepted" || value === "rejected" ? value : null;
 }
 
+function stopMeasurementAndReload() {
+  window.__escalandoMarketingConsent = false;
+
+  // Block new requests from loaded tags, including beacons sent on page exit.
+  const policy = document.createElement("meta");
+  policy.httpEquiv = "Content-Security-Policy";
+  policy.content = "default-src 'none'";
+  document.head.appendChild(policy);
+  window.location.reload();
+}
+
 function marketingEventName(anchor: HTMLAnchorElement) {
   if (anchor.href.includes("wa.me")) return "whatsapp_click";
   if (anchor.pathname === "/demo") return "demo_view";
@@ -87,7 +98,21 @@ export default function MarketingAnalytics() {
 
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => setConsent(readConsent()));
-    return () => window.cancelAnimationFrame(frame);
+    function syncRevocation(event: StorageEvent) {
+      if (event.storageArea !== window.localStorage || event.key !== consentStorageKey || event.newValue !== "rejected") return;
+
+      if (window.__escalandoMarketingConsent) {
+        stopMeasurementAndReload();
+      } else {
+        setConsent("rejected");
+      }
+    }
+
+    window.addEventListener("storage", syncRevocation);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("storage", syncRevocation);
+    };
   }, []);
 
   useEffect(() => {
@@ -192,6 +217,11 @@ export default function MarketingAnalytics() {
 
   const saveConsent = (value: Exclude<Consent, null>) => {
     window.localStorage.setItem(consentStorageKey, value);
+    if (value === "rejected" && window.__escalandoMarketingConsent) {
+      stopMeasurementAndReload();
+      return;
+    }
+
     window.__escalandoMarketingConsent = value === "accepted";
     setConsent(value);
     setPreferencesOpen(false);

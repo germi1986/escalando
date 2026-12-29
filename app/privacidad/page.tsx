@@ -122,7 +122,7 @@ export default function PrivacyPage() {
       subtitle="Cómo Escalando Labs recopila, usa, protege y administra datos en su plataforma."
     >
       <p className="rounded-2xl border border-[var(--border-soft)] bg-[var(--surface-soft)] p-4 font-semibold text-[var(--text-strong)]">
-        Última actualización: 19 de junio de 2026
+        Última actualización: 29 de diciembre de 2026
       </p>
 
       <p>
@@ -234,10 +234,12 @@ export default function PrivacyPage() {
           situaciones sensibles, reclamos, pedidos, pagos o decisiones importantes.
         </p>
         <p>
-          No vendemos conversaciones ni datos personales para entrenar modelos de terceros. Si en el
-          futuro se usan datos para mejorar modelos propios o analítica agregada, se hará de forma
-          compatible con esta política, con medidas de minimización y, cuando corresponda,
-          anonimización o agregación.
+          No vendemos conversaciones ni datos personales, no utilizamos los mensajes de WhatsApp
+          para perfilado publicitario de terceros ni enviamos conversaciones de negocios o
+          contactos finales para entrenar modelos fundacionales de inteligencia artificial de
+          terceros. Si en el futuro se utilizan métricas agregadas o datos para mejorar la calidad
+          interna del servicio, se hará bajo medidas de minimización y anonimización compatibles
+          con esta política y con las reglas de Meta.
         </p>
       </LegalSection>
 
@@ -334,6 +336,16 @@ export default function PrivacyPage() {
           Si sos contacto final de un negocio que usa Escalando Labs, es posible que debamos derivar
           o coordinar tu solicitud con ese negocio, ya que puede ser el responsable principal de la
           relación comercial y de los datos cargados en la plataforma.
+        </p>
+        <p>
+          En la República Argentina, el titular de los datos personales tiene la facultad de
+          ejercer el derecho de acceso a los mismos en forma gratuita a intervalos no inferiores a
+          seis meses, salvo que se acredite un interés legítimo al efecto conforme lo establecido
+          en el artículo 14, inciso 3 de la Ley N° 25.326. LA AGENCIA DE ACCESO A LA INFORMACIÓN
+          PÚBLICA, en su carácter de Órgano de Control de la Ley N° 25.326, tiene la atribución de
+          atender las denuncias y reclamos que interpongan quienes resulten afectados en sus
+          derechos por incumplimiento de las normas vigentes en materia de protección de datos
+          personales.
         </p>
       </LegalSection>
 

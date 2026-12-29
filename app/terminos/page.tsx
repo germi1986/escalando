@@ -49,6 +49,9 @@ const whatsappConditions = [
   "no debe enviar spam, contenido engañoso, abusivo, ilegal o prohibido;",
   "el envío, entrega, aprobación de plantillas, calidad del número y límites de mensajería pueden depender de terceros;",
   "Escalando Labs no garantiza aprobación de plantillas, disponibilidad permanente de APIs externas ni resultados específicos de entrega.",
+  "la vinculación mediante Meta Tech Provider / Embedded Signup opera inicialmente sobre una línea comercial oficial dedicada (salvo que en el futuro se habilite expresamente una modalidad de convivencia);",
+  "los cargos directos por mensajería de WhatsApp Business Platform (incluyendo mensajes de marketing, utilidad o servicio que superen los cupos gratuitos vigentes de Meta) son facturados directamente por Meta al negocio usuario y no están incluidos en el abono de Escalando Labs;",
+  "las tarifas, ventanas gratuitas (como el cupo mensual de mensajes de servicio o ventanas Click-to-WhatsApp) y políticas de Meta son definidas exclusivamente por Meta y pueden modificarse en cualquier momento sin intervención de Escalando Labs.",
 ];
 
 const forbiddenUses = [
@@ -65,7 +68,7 @@ const forbiddenUses = [
 const aiConditions = [
   "la IA puede cometer errores;",
   "las respuestas automáticas deben configurarse y supervisarse;",
-  "no debe usarse IA para brindar asesoramiento profesional regulado sin revisión humana;",
+  "la IA opera únicamente como asistencia comercial acotada a la información cargada por el negocio usuario y no brinda diagnóstico médico, tratamiento de salud, asesoramiento financiero, contable ni legal; el negocio usuario en rubros regulados (como salud, clínicas o servicios financieros) es exclusivamente responsable de la supervisión humana y de no solicitar ni intercambiar por WhatsApp información que exija entornos certificados específicos (por ejemplo, estándares clínicos como HIPAA) que WhatsApp Business Platform no provee;",
   "no debe cargarse información falsa, ilegal, discriminatoria o sensible sin base válida;",
   "los operadores humanos deben intervenir cuando una conversación lo requiera.",
 ];
@@ -77,7 +80,7 @@ export default function TermsPage() {
       subtitle="Condiciones de uso de Escalando Labs para negocios, operadores y usuarios de la plataforma."
     >
       <p className="rounded-2xl border border-[var(--border-soft)] bg-[var(--surface-soft)] p-4 font-semibold text-[var(--text-strong)]">
-        Última actualización: 11 de junio de 2026
+        Última actualización: 29 de diciembre de 2026
       </p>
 
       <p>
@@ -101,6 +104,15 @@ export default function TermsPage() {
         <p>
           Las funcionalidades pueden cambiar, ampliarse, limitarse o discontinuarse según evolución
           del producto, condiciones técnicas, políticas de terceros o planes contratados.
+        </p>
+        <p>
+          Las herramientas interactivas del sitio web —como la vista /demo y la calculadora de
+          costos de Meta— tienen carácter estrictamente ilustrativo y orientativo, y no constituyen
+          una garantía de facturación final ni de resultados comerciales. Asimismo, las
+          integraciones o funciones identificadas como “Próximamente” (por ejemplo, Instagram DM o
+          WhatsApp Coexistence) representan líneas previstas en la hoja de ruta del producto y no
+          constituyen una obligación contractual ni tienen fecha garantizada dentro de la
+          suscripción vigente.
         </p>
       </LegalSection>
 
@@ -160,6 +172,14 @@ export default function TermsPage() {
           Escalando Labs puede ajustar, limitar o desactivar funciones de IA por motivos de calidad,
           seguridad o cumplimiento.
         </p>
+        <p>
+          Los planes incluyen una cuota mensual de respuestas generadas por IA (por ejemplo,
+          2.000, 5.000 o 15.000 respuestas mensuales según el plan contratado), mientras que las
+          respuestas manuales enviadas por operadores humanos desde la bandeja son ilimitadas. Al
+          alcanzarse la cuota mensual de IA, Escalando Labs podrá notificar al negocio usuario y
+          pausar temporalmente las respuestas automáticas hasta el siguiente ciclo o hasta la
+          actualización del plan, manteniendo disponible la atención humana desde la bandeja.
+        </p>
       </LegalSection>
 
       <LegalSection title="7. Datos y privacidad">
@@ -208,12 +228,23 @@ export default function TermsPage() {
           administración, sitio web o comunicaciones comerciales.
         </p>
         <p>El acceso a determinadas funcionalidades puede depender del plan contratado y del estado de pago.</p>
+        <p>
+          Los planes publicados corresponden a una tarifa plana mensual por negocio para el uso
+          de la plataforma según los límites de líneas, operadores y cuota mensual de IA indicados,
+          sin recargos de Escalando Labs sobre la facturación directa de Meta. Los precios de
+          referencia expresados en dólares estadounidenses (USD) podrán abonarse en esa moneda o
+          en su equivalente en moneda local conforme a las condiciones acordadas. Salvo pacto
+          expreso en contrario, las suscripciones mensuales no tienen plazo mínimo de permanencia.
+        </p>
       </LegalSection>
 
       <LegalSection title="10. Cancelación y suspensión">
         <p>
           El negocio usuario puede solicitar la baja del servicio conforme a las condiciones
-          comerciales vigentes.
+          comerciales vigentes. Ante la baja de una cuenta, el negocio usuario podrá solicitar la
+          exportación o eliminación de sus datos dentro de un plazo de 30 días corridos desde el
+          cierre, transcurrido el cual Escalando Labs podrá eliminar o anonimizar la información
+          operativa, salvo obligación legal o de seguridad que requiera conservar registros mínimos.
         </p>
         <p>Escalando Labs puede suspender o limitar una cuenta si detecta:</p>
         <LegalList

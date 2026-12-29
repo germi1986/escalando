@@ -1,26 +1,6 @@
 import type { ReactNode } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { IBM_Plex_Mono, Manrope } from "next/font/google";
-import styles from "./LegalPageLayout.module.css";
-
-const manrope = Manrope({
-  subsets: ["latin"],
-  variable: "--font-legal-sans",
-  display: "swap",
-});
-
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-legal-mono",
-  display: "swap",
-});
-
-type LegalNavItem = {
-  href: string;
-  label: string;
-};
+import { PublicShell } from "@/src/components/landing/PublicShell";
 
 type LegalPageLayoutProps = {
   title: string;
@@ -29,12 +9,12 @@ type LegalPageLayoutProps = {
   children: ReactNode;
 };
 
-const legalLinks: LegalNavItem[] = [
+const legalLinks = [
   { href: "/privacidad", label: "Privacidad" },
   { href: "/terminos", label: "Términos" },
   { href: "/contacto", label: "Contacto" },
   { href: "/eliminacion-datos", label: "Eliminación de datos" },
-];
+] as const;
 
 export default function LegalPageLayout({
   title,
@@ -43,98 +23,46 @@ export default function LegalPageLayout({
   children,
 }: LegalPageLayoutProps) {
   return (
-    <div className={`${styles.root} ${manrope.variable} ${plexMono.variable}`}>
-      <a className={styles.skipLink} href="#contenido-legal">
-        Ir al contenido principal
-      </a>
+    <PublicShell>
+      <main className="relative z-10 mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:py-20">
+        <section className="max-w-3xl">
+          <p className="inline-flex rounded-full border border-white/[0.08] bg-surface px-3.5 py-1.5 font-mono text-xs uppercase tracking-wider text-brand">
+            {eyebrow}
+          </p>
+          <h1 className="mt-6 text-3xl font-semibold leading-tight tracking-[-0.03em] text-textPrimary sm:text-5xl">
+            {title}
+          </h1>
+          <p className="mt-4 text-base leading-relaxed text-textSecondary sm:text-lg">
+            {subtitle}
+          </p>
+        </section>
 
-      <header className={styles.header} aria-label="Navegación legal">
-        <div className={styles.shell}>
-          <div className={styles.headerInner}>
-            <Link className={styles.brand} href="/" aria-label="Escalando Labs, volver al inicio">
-              <span className={styles.brandMark} aria-hidden="true">
-                <Image src="/brand-icon.png" alt="" width={32} height={32} priority />
-              </span>
-              <span className={styles.brandName}>
-                <strong>Escalando</strong>
-                <span>Labs</span>
-              </span>
-            </Link>
+        <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,1fr)_240px] lg:items-start">
+          <article className="sb-card rounded-xl p-5 sm:p-8">
+            <div className="legal-content space-y-8 wrap-anywhere">
+              {children}
+            </div>
+          </article>
 
-            <nav className={styles.headerNav} aria-label="Páginas legales">
+          <aside className="sb-card rounded-xl p-5 lg:sticky lg:top-24">
+            <p className="font-mono text-xs uppercase tracking-wider text-textMuted">
+              Páginas públicas
+            </p>
+            <nav className="mt-4 grid gap-2" aria-label="Páginas públicas">
               {legalLinks.map((item) => (
-                <Link key={item.href} href={item.href}>
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="rounded-lg border border-white/[0.08] bg-bgBase px-4 py-3 text-sm text-textSecondary hover:border-brand/35 hover:text-textPrimary"
+                >
                   {item.label}
                 </Link>
               ))}
             </nav>
-
-            <Link className={styles.backLink} href="/">
-              Volver al sitio
-            </Link>
-          </div>
-        </div>
-      </header>
-
-      <main id="contenido-legal">
-        <section className={styles.hero}>
-          <div className={styles.shell}>
-            <div className={styles.heroContent}>
-              <p className={styles.eyebrow}>{eyebrow}</p>
-              <h1>{title}</h1>
-              <p className={styles.subtitle}>{subtitle}</p>
-            </div>
-          </div>
-        </section>
-
-        <div className={`${styles.shell} ${styles.mainGrid}`}>
-          <article className={styles.article}>
-            <div className={`${styles.content} legal-content`}>{children}</div>
-          </article>
-
-          <aside className={styles.aside} aria-label="Navegación entre documentos públicos">
-            <div className={styles.asideCard}>
-              <p className={styles.asideEyebrow}>Documentos públicos</p>
-              <nav className={styles.asideNav} aria-label="Documentos públicos">
-                {legalLinks.map((item) => (
-                  <Link key={item.href} href={item.href}>
-                    <span>{item.label}</span>
-                    <span aria-hidden="true">↗</span>
-                  </Link>
-                ))}
-              </nav>
-              <p className={styles.asideNote}>
-                Estos documentos forman parte de la información pública de Escalando Labs.
-              </p>
-            </div>
           </aside>
         </div>
       </main>
-
-      <footer className={styles.footer}>
-        <div className={`${styles.shell} ${styles.footerInner}`}>
-          <div className={styles.footerBrand}>
-            <span className={styles.brandMark} aria-hidden="true">
-              <Image src="/brand-icon.png" alt="" width={32} height={32} />
-            </span>
-            <div>
-              <strong>Escalando Labs</strong>
-              <p>Sistema comercial conversacional con IA y control humano.</p>
-            </div>
-          </div>
-
-          <nav className={styles.footerNav} aria-label="Páginas legales del sitio">
-            {legalLinks.map((item) => (
-              <Link key={item.href} href={item.href}>
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-
-          <p className={styles.copyright}>© {new Date().getFullYear()} Escalando Labs.</p>
-        </div>
-      </footer>
-    </div>
+    </PublicShell>
   );
 }
 
@@ -146,19 +74,23 @@ export function LegalSection({
   children: ReactNode;
 }) {
   return (
-    <section className={styles.section}>
-      <h2>{title}</h2>
-      <div className={styles.sectionBody}>{children}</div>
+    <section className="space-y-4">
+      <h2 className="text-2xl font-semibold tracking-[-0.03em] text-textPrimary">
+        {title}
+      </h2>
+      <div className="space-y-4 text-base leading-8 text-textSecondary">
+        {children}
+      </div>
     </section>
   );
 }
 
 export function LegalList({ items }: { items: string[] }) {
   return (
-    <ul className={styles.list}>
+    <ul className="space-y-3">
       {items.map((item) => (
-        <li key={item}>
-          <span aria-hidden="true" />
+        <li key={item} className="flex gap-3">
+          <span className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
           <span>{item}</span>
         </li>
       ))}

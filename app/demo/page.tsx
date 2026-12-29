@@ -1,3 +1,4 @@
+import { PublicShell } from "@/src/components/landing/PublicShell";
 import type { Metadata } from "next";
 import DemoExperience from "./DemoExperience";
 
@@ -11,5 +12,9 @@ export const metadata: Metadata = {
 };
 
 export default function DemoPage() {
-  return <DemoExperience />;
+  return (
+    <PublicShell>
+      <DemoExperience />
+    </PublicShell>
+  );
 }

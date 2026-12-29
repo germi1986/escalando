@@ -18,7 +18,7 @@ export default function DataDeletionPage() {
       subtitle="Instrucciones para solicitar la eliminación de datos personales asociados al uso de Escalando Labs."
     >
       <p className="rounded-2xl border border-[var(--border-soft)] bg-[var(--surface-soft)] p-4 font-semibold text-[var(--text-strong)]">
-        Última actualización: 11 de junio de 2026
+        Última actualización: 29 de diciembre de 2026
       </p>
 
       <p>
@@ -80,6 +80,11 @@ export default function DataDeletionPage() {
           solicitados dentro de un plazo razonable, salvo que exista una obligación legal,
           contractual, de seguridad, auditoría o prevención de abuso que justifique conservar cierta
           información.
+        </p>
+        <p>
+          Los negocios usuarios que den de baja su suscripción o desconecten su línea de WhatsApp
+          Business también pueden solicitar por este canal la eliminación completa de la
+          información asociada a su cuenta, conforme a los plazos legales y operativos vigentes.
         </p>
       </LegalSection>
 

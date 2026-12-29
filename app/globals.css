@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./public-site.css";
 
 :root {
   color-scheme: dark;
