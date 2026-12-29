@@ -4,6 +4,7 @@ import { Faq } from "@/src/components/landing/Faq";
 import { FeatureBento } from "@/src/components/landing/FeatureBento";
 import { FinalCta } from "@/src/components/landing/FinalCta";
 import { Hero } from "@/src/components/landing/Hero";
+import { IndustryExamples } from "@/src/components/landing/IndustryExamples";
 import { LandingEffects } from "@/src/components/landing/LandingEffects";
 import { MetaCalculator } from "@/src/components/landing/MetaCalculator";
 import { Pricing } from "@/src/components/landing/Pricing";
@@ -20,6 +21,7 @@ export default function HomePage() {
         />
         <Hero />
         <TrustStrip />
+        <IndustryExamples />
         <MetaCalculator />
         <FeatureBento />
         <ControlDiagram />

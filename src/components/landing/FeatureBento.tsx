@@ -61,6 +61,8 @@ export function FeatureBento() {
             <p className="mt-2 text-sm text-textSecondary leading-relaxed">
               Enviá promociones oficiales a tu base segmentada con variables
               personalizadas, control de duplicados y bajas automáticas.
+              Reactivá a clientes que dieron su consentimiento, sin depender de
+              listas de difusión limitadas ni de que te tengan agendado.
             </p>
           </div>
 

@@ -118,9 +118,11 @@ export function Comparison() {
                   Campañas segmentadas con bajas automáticas
                 </td>
                 <td className="py-4 px-4 text-danger">
-                  Riesgo de bloqueo (listas)
+                  Listas limitadas (solo si te agendaron + riesgo de bloqueo)
                 </td>
-                <td className="py-4 px-4 text-textMuted">No</td>
+                <td className="py-4 px-4 text-textMuted">
+                  No (puede afectar las listas de difusión)
+                </td>
                 <td className="py-4 px-4 text-textSecondary">
                   En planes altos / con extras
                 </td>
